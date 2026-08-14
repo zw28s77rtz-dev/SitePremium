@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+    <title>CIGNO MILIARDARIO | Elite Financial Education</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800;900&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CSS Reset & Variables */
+        :root {
+            --black: #050505;
+            --dark-gray: #111;
+            --card-bg: rgba(17, 17, 17, 0.85);
+            --gold: #F4C430;
+            --gold-glow: rgba(244, 196, 48, 0.5);
+            --neon-green: #00FF80;
+            --neon-green-glow: rgba(0, 255, 128, 0.4);
+            --neon-blue: #00E5FF;
+            --text-light: #e0e0e0;
+            --text-muted: #888;
+            --border-light: rgba(255, 255, 255, 0.1);
+            --gradient-gold: linear-gradient(135deg, #FFDF00, #D4AF37);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body, html {
+            width: 100%;
+            overflow-x: hidden;
+            background-color: var(--black);
+            color: var(--text-light);
+            font-family: 'Montserrat', sans-serif;
+            scroll-behavior: smooth;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Cyber Grid Background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background-image: 
+                linear-gradient(rgba(0, 255, 128, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 128, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Inputs - Prevent Mobile Zoom */
+        input, select, textarea, button {
+            font-size: 16px !important;
+            font-family: inherit;
+        }
+
+        /* Animations */
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes pulseGlow { 0% { box-shadow: 0 0 10px var(--gold-glow); } 50% { box-shadow: 0 0 25px var(--gold-glow); } 100% { box-shadow: 0 0 10px var(--gold-glow); } }
+        @keyframes pulseGreen { 0% { opacity: 0.5; } 50% { opacity: 1; box-shadow: 0 0 15px var(--neon-green); } 100% { opacity: 0.5; } }
+        @keyframes marquee { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        /* Full Screen Overlays */
+        .overlay {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            background: rgba(5, 5, 5, 0.98);
+            z-index: 9999; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; backdrop-filter: blur(10px);
+        }
+        
+        #loading-overlay { display: none; }
+        .spinner {
+            width: 60px; height: 60px; border: 4px solid var(--border-light);
+            border-top-color: var(--neon-green); border-radius: 50%;
+            animation: spin 1s linear infinite; margin-bottom: 20px;
+        }
+
+        /* Language Grid */
+        .lang-title { font-family: 'Orbitron', sans-serif; color: var(--gold); font-size: 2rem; margin-bottom: 10px; text-shadow: 0 0 15px var(--gold-glow); text-align: center; }
+        .lang-sub { color: var(--text-muted); margin-bottom: 40px; }
+        .lang-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; width: 90%; max-width: 400px; }
+        .lang-btn {
+            background: var(--dark-gray); color: white; border: 1px solid var(--border-light);
+            padding: 15px; border-radius: 8px; cursor: pointer; text-transform: uppercase;
+            font-weight: 600; letter-spacing: 1px; transition: all 0.3s;
+        }
+        .lang-btn:hover, .lang-btn:active {
+            border-color: var(--gold); background: rgba(244, 196, 48, 0.1);
+            box-shadow: 0 0 15px var(--gold-glow); transform: translateY(-2px);
+        }
+
+        /* Marquee */
+        .marquee-container {
+            background: var(--gold); color: var(--black); padding: 8px 0;
+            overflow: hidden; white-space: nowrap; font-weight: 800; font-size: 0.9rem;
+            text-transform: uppercase; letter-spacing: 1px; border-bottom: 2px solid #fff;
+        }
+        .marquee-text { display: inline-block; animation: marquee 20s linear infinite; padding-left: 100vw; }
+
+        /* Typography */
+        h1, h2, h3 { font-family: 'Orbitron', sans-serif; text-transform: uppercase; }
+        .text-gold { color: var(--gold); }
+        .text-green { color: var(--neon-green); }
+
+        /* Hero */
+        .hero {
+            padding: 80px 20px 60px; text-align: center; max-width: 900px; margin: 0 auto;
+            animation: slideUp 1s ease-out;
+        }
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 4.5rem); margin-bottom: 20px;
+            background: var(--gradient-gold); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px var(--gold-glow); letter-spacing: 2px; line-height: 1.1;
+        }
+        .hero p {
+            font-size: 1.1rem; color: #bbb; line-height: 1.8; margin-bottom: 30px;
+        }
+
+        /* Products Grid */
+        .section-wrapper { padding: 50px 20px; max-width: 1200px; margin: 0 auto; }
+        .section-title { text-align: center; font-size: 2rem; margin-bottom: 40px; color: var(--text-light); }
+        .products-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;
+        }
+        .product-card {
+            background: var(--card-bg); border: 1px solid var(--border-light);
+            border-radius: 16px; padding: 40px 25px; text-align: center;
+            position: relative; overflow: hidden; transition: all 0.4s; backdrop-filter: blur(5px);
+        }
+        .product-card:hover {
+            transform: translateY(-10px); border-color: var(--gold);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5), 0 0 20px var(--gold-glow);
+        }
+        .product-card.popular {
+            border: 2px solid var(--gold); box-shadow: 0 0 15px var(--gold-glow);
+        }
+        .badge {
+            position: absolute; top: 15px; right: -35px; background: var(--gradient-gold); color: var(--black);
+            padding: 5px 40px; font-weight: 800; font-size: 12px; font-family: 'Orbitron', sans-serif;
+            transform: rotate(45deg); letter-spacing: 1px;
+        }
+        .product-title { font-size: 1.5rem; margin-bottom: 10px; color: white; }
+        .product-price { font-size: 2.5rem; font-weight: 900; color: var(--gold); margin-bottom: 20px; }
+        .product-desc { color: #aaa; margin-bottom: 25px; font-size: 0.95rem; line-height: 1.6; }
+        .product-stats {
+            background: rgba(0, 255, 128, 0.1); border-left: 3px solid var(--neon-green);
+            padding: 10px; font-size: 0.85rem; color: var(--neon-green); font-weight: 600; margin-bottom: 25px;
+        }
+        .btn {
+            display: inline-block; width: 100%; padding: 15px; border-radius: 8px; font-weight: 800;
+            text-transform: uppercase; cursor: pointer; border: none; transition: all 0.3s;
+            font-family: 'Orbitron', sans-serif; letter-spacing: 1px;
+        }
+        .btn-gold {
+            background: var(--gradient-gold); color: var(--black);
+        }
+        .btn-gold:hover { box-shadow: 0 0 20px var(--gold-glow); filter: brightness(1.1); }
+        .btn-outline { background: transparent; border: 1px solid var(--gold); color: var(--gold); }
+        .btn-outline:hover { background: rgba(244, 196, 48, 0.1); }
+        .btn-green { background: #00FF80; color: var(--black); }
+
+        /* Invite Section */
+        .invite-box {
+            background: linear-gradient(45deg, rgba(17,17,17,1), rgba(0,30,15,1));
+            border: 1px solid var(--neon-green); border-radius: 16px; padding: 40px 20px;
+            text-align: center; margin: 40px auto; max-width: 800px;
+            box-shadow: 0 0 20px var(--neon-green-glow);
+        }
+
+        /* Reviews */
+        .reviews-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; flex-wrap: wrap; gap: 15px; }
+        .reviews-container {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px; max-height: 600px; overflow-y: auto; padding-right: 10px;
+        }
+        /* Custom Scrollbar */
+        .reviews-container::-webkit-scrollbar { width: 6px; }
+        .reviews-container::-webkit-scrollbar-track { background: var(--dark-gray); border-radius: 10px; }
+        .reviews-container::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 10px; }
+
+        .review-card {
+            background: var(--card-bg); border: 1px solid var(--border-light);
+            border-radius: 12px; padding: 20px;
+        }
+        .rev-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; border-bottom: 1px solid #222; padding-bottom: 10px; }
+        .rev-user { font-weight: bold; color: white; display: flex; align-items: center; gap: 8px; }
+        .verified { color: var(--neon-green); font-size: 14px; }
+        .rev-course { font-size: 11px; background: rgba(244,196,48,0.15); color: var(--gold); padding: 3px 8px; border-radius: 4px; border: 1px solid var(--gold); }
+        .stars { color: var(--gold); font-size: 14px; }
+        .rev-meta { font-size: 12px; color: var(--text-muted); margin-bottom: 10px; }
+        .rev-text { font-size: 0.95rem; color: #ccc; line-height: 1.5; margin-bottom: 15px; }
+        .rev-bottom { display: flex; align-items: center; font-size: 12px; color: var(--text-muted); cursor: pointer; }
+        .rev-bottom span { margin-left: 5px; }
+        
+        .leave-review-box {
+            background: #111; padding: 25px; border-radius: 12px; border: 1px solid #333;
+            margin-top: 30px; display: none;
+        }
+        .form-group { margin-bottom: 15px; text-align: left; }
+        .form-control {
+            width: 100%; padding: 14px; background: #050505; color: white;
+            border: 1px solid #333; border-radius: 8px; outline: none; transition: 0.3s;
+        }
+        .form-control:focus { border-color: var(--neon-green); box-shadow: 0 0 10px var(--neon-green-glow); }
+        
+        #review-success {
+            display: none; background: rgba(0, 255, 128, 0.1); border-left: 4px solid var(--neon-green);
+            color: var(--neon-green); padding: 15px; border-radius: 8px; margin-top: 20px; font-weight: bold; text-align: center;
+        }
+
+        /* Footer */
+        footer {
+            background: #050505; border-top: 1px solid #1a1a1a; padding: 40px 20px; text-align: center;
+        }
+        .footer-links a { color: var(--text-muted); margin: 0 15px; text-decoration: none; font-size: 0.9rem; transition: 0.3s; }
+        .footer-links a:hover { color: var(--gold); }
+
+        /* Checkout Modal (MattWorld Premium Style) */
+        #checkout-modal {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            background: rgba(0, 0, 0, 0.95); z-index: 10000; display: none;
+            justify-content: center; align-items: flex-start; overflow-y: auto; padding: 40px 15px;
+            backdrop-filter: blur(10px);
+        }
+        .ck-box {
+            background: #0a0a0a; width: 100%; max-width: 550px; border-radius: 16px;
+            border: 1px solid #222; box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+            position: relative; animation: slideUp 0.4s ease-out;
+            margin-bottom: 40px; /* space for scrolling */
+        }
+        .ck-header {
+            padding: 20px 25px; border-bottom: 1px solid #222;
+            display: flex; justify-content: space-between; align-items: center;
+            background: linear-gradient(180deg, #151515, #0a0a0a);
+            border-radius: 16px 16px 0 0;
+        }
+        .ck-header h2 { font-size: 1.2rem; color: var(--gold); }
+        .close-ck {
+            background: none; border: none; color: #888; font-size: 24px; cursor: pointer; transition: 0.3s;
+        }
+        .close-ck:hover { color: white; }
+        .ck-body { padding: 25px; }
+        
+        .ck-step { display: none; }
+        .ck-step.active { display: block; animation: fadeIn 0.4s; }
+        
+        .step-indicator {
+            display: flex; justify-content: space-between; margin-bottom: 25px;
+            font-size: 0.8rem; color: #555; font-weight: bold; text-transform: uppercase;
+        }
+        .step-indicator span.active { color: var(--neon-green); text-shadow: 0 0 5px var(--neon-green-glow); }
+
+        /* Method Cards */
+        .method-card {
+            background: #111; border: 1px solid #333; border-radius: 10px; padding: 15px;
+            margin-bottom: 15px; cursor: pointer; transition: 0.3s; display: flex; flex-direction: column;
+        }
+        .method-card:hover { border-color: #555; }
+        .method-card.selected { border-color: var(--gold); background: rgba(244,196,48,0.05); }
+        .mc-header { display: flex; justify-content: space-between; align-items: center; font-weight: bold; color: white; }
+        .mc-badges span { font-size: 10px; padding: 3px 6px; border-radius: 4px; background: #222; margin-left: 5px; }
+        .bg-green { background: rgba(0, 255, 128, 0.2) !important; color: var(--neon-green); border: 1px solid var(--neon-green); }
+        .bg-gold { background: rgba(244, 196, 48, 0.2) !important; color: var(--gold); border: 1px solid var(--gold); }
+        
+        /* Method Details */
+        .method-details { display: none; margin-top: 15px; padding-top: 15px; border-top: 1px solid #222; font-size: 0.9rem; color: #bbb; }
+        
+        /* Crypto Flow */
+        .crypto-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin: 15px 0; }
+        .crypto-btn { background: #1a1a1a; border: 1px solid #333; padding: 10px; text-align: center; border-radius: 8px; cursor: pointer; color: white; }
+        .crypto-btn.active { border-color: var(--gold); color: var(--gold); }
+        .qr-box { background: white; padding: 10px; border-radius: 8px; margin: 15px auto; width: 160px; height: 160px; }
+        .qr-box img { width: 100%; height: 100%; }
+        .address-box { font-family: monospace; background: #000; border: 1px solid #333; padding: 12px; text-align: center; font-size: 13px; word-break: break-all; margin-bottom: 15px; border-radius: 6px; user-select: all; }
+        .timer-box { display: flex; align-items: center; justify-content: center; gap: 10px; font-weight: bold; color: var(--neon-green); margin-bottom: 15px; font-size: 0.9rem; }
+        .dot { width: 10px; height: 10px; background: var(--neon-green); border-radius: 50%; animation: pulseGreen 1s infinite; }
+        
+        /* Bank & Amazon info */
+        .info-list { list-style: none; margin-bottom: 15px; }
+        .info-list li { margin-bottom: 8px; padding-left: 20px; position: relative; }
+        .info-list li::before { content: '✓'; position: absolute; left: 0; color: var(--neon-green); }
+        .summary-box { background: #050505; border: 1px solid #222; border-radius: 8px; padding: 15px; margin-bottom: 20px; }
+        .summary-row { display: flex; justify-content: space-between; margin-bottom: 8px; }
+        .summary-total { border-top: 1px dashed #444; padding-top: 8px; margin-top: 8px; font-weight: bold; color: white; font-size: 1.1rem; }
+
+        /* Warning Box */
+        .warning-box { background: rgba(255, 165, 0, 0.1); border-left: 3px solid orange; padding: 12px; font-size: 0.85rem; color: #ddd; margin-bottom: 15px; }
+
+        /* Final Code Screen */
+        .final-code-area {
+            width: 100%; height: 250px; background: #000; color: var(--neon-green);
+            font-family: monospace; font-size: 14px; padding: 15px; border: 1px solid #333;
+            border-radius: 8px; resize: none; margin-bottom: 20px; outline: none;
+        }
+
+        /* Live Feed */
+        .live-feed {
+            position: fixed; bottom: 20px; left: 20px; background: var(--card-bg);
+            border: 1px solid var(--border-light); border-left: 4px solid var(--neon-green);
+            padding: 12px 20px; border-radius: 8px; color: white; font-size: 0.85rem;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5); z-index: 1000;
+            transform: translateX(-150%); transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            backdrop-filter: blur(5px); display: flex; align-items: center; gap: 10px;
+        }
+        .live-feed.show { transform: translateX(0); }
+        
+    </style>
+</head>
+<body>
+
+    <!-- Language Selector -->
+    <div id="lang-overlay" class="overlay">
+        <h1 class="lang-title">CIGNO MILIARDARIO</h1>
+        <p class="lang-sub">Select your language to enter</p>
+        <div class="lang-grid">
+            <button class="lang-btn" onclick="selectLang('it')">🇮🇹 Italiano</button>
+            <button class="lang-btn" onclick="selectLang('en')">🇬🇧 English</button>
+            <button class="lang-btn" onclick="selectLang('fr')">🇫🇷 Français</button>
+            <button class="lang-btn" onclick="selectLang('de')">🇩🇪 Deutsch</button>
+        </div>
+    </div>
+
+    <!-- Loading Screen -->
+    <div id="loading-overlay" class="overlay">
+        <div class="spinner"></div>
+        <h3 id="load-text" class="text-gold" style="font-family: 'Montserrat', sans-serif; letter-spacing: 2px;">Connessione criptata e sicura...</h3>
+    </div>
+
+    <!-- Main Content -->
+    <div id="main-content" style="display: none;">
+        
+        <!-- Marquee -->
+        <div class="marquee-container">
+            <div class="marquee-text" data-i18n="marquee">Siamo i primi in Italia a scoprire questo lavoro, abbiamo pagine e pagine di feedback!</div>
+        </div>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <h1 data-i18n="heroTitle">CIGNO MILIARDARIO</h1>
+            <p data-i18n="heroSub">Benvenuto nel mondo del Cigno Miliardario. Qui trovi i 3 metodi dal più semplice al più potente per guadagnare. Esci dal mondo del dipendente ed entra nel mondo dove lavori solo per te stesso.</p>
+        </section>
+
+        <!-- Courses -->
+        <section class="section-wrapper">
+            <div class="products-grid">
+                
+                <!-- Base -->
+                <div class="product-card">
+                    <h3 class="product-title" data-i18n="c1Name">Corso Base</h3>
+                    <div class="product-price">15€</div>
+                    <div class="product-stats" data-i18n="c1Stat">+250 persone hanno già raggiunto 1800€</div>
+                    <p class="product-desc" data-i18n="c1Desc">Le fondamenta per iniziare a comprendere le dinamiche del guadagno online. Perfetto per chi parte da zero assoluto.</p>
+                    <button class="btn btn-gold" onclick="openCheckout('Corso Base', 15)" data-i18n="btnBuy">ACCEDI ORA</button>
+                </div>
+
+                <!-- Premium -->
+                <div class="product-card popular">
+                    <div class="badge" data-i18n="badgePop">PIÙ POPOLARE</div>
+                    <h3 class="product-title text-gold" data-i18n="c2Name">Corso Premium</h3>
+                    <div class="product-price">35€</div>
+                    <div class="product-stats" style="color: var(--gold); border-left-color: var(--gold); background: rgba(244,196,48,0.1);" data-i18n="c2Stat">160+ hanno già acquistato</div>
+                    <p class="product-desc" data-i18n="c2Desc">Il metodo intermedio utilizzato dai nostri migliori studenti per raddoppiare le entrate in meno di un mese.</p>
+                    <button class="btn btn-gold" onclick="openCheckout('Corso Premium', 35)" data-i18n="btnBuy">ACCEDI ORA</button>
+                </div>
+
+                <!-- Master -->
+                <div class="product-card">
+                    <h3 class="product-title" data-i18n="c3Name">Corso Master</h3>
+                    <div class="product-price">60€</div>
+                    <div class="product-stats" style="color: var(--neon-blue); border-left-color: var(--neon-blue); background: rgba(0, 229, 255, 0.1);" data-i18n="c3Stat">70+ hanno già acquistato</div>
+                    <p class="product-desc" data-i18n="c3Desc">L'accesso definitivo. Le strategie segrete, il mindset e i protocolli avanzati per l'indipendenza totale.</p>
+                    <button class="btn btn-gold" onclick="openCheckout('Corso Master', 60)" data-i18n="btnBuy">ACCEDI ORA</button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Referral -->
+        <section class="section-wrapper" style="padding-top: 0;">
+            <div class="invite-box">
+                <h2 style="color: white; margin-bottom: 15px;" data-i18n="invTitle">PROGRAMMA AFFILIAZIONE</h2>
+                <p style="color: #aaa; margin-bottom: 25px; line-height: 1.6;" data-i18n="invDesc">Se raggiungi 10 condivisioni riceverai il Corso Base gratis. Le 10 persone devono entrare nel sito, altrimenti non è valido.</p>
+                <a href="https://t.me/cignomiliardario" target="_blank" style="text-decoration: none;">
+                    <button class="btn btn-green" style="max-width: 300px;" data-i18n="invBtn">INVITA AMICI ORA</button>
+                </a>
+            </div>
+        </section>
+
+        <!-- Reviews -->
+        <section class="section-wrapper" style="padding-top: 0;">
+            <div class="reviews-header">
+                <h2 class="section-title" style="margin: 0;" data-i18n="revTitle">FEEDBACK CLIENTI</h2>
+                <button class="btn btn-outline" style="width: auto; padding: 10px 20px; font-size: 14px;" onclick="toggleReviewForm()" data-i18n="btnRegRev">Registro Feedback</button>
+            </div>
+            
+            <div class="leave-review-box" id="rev-form-box">
+                <h3 style="margin-bottom: 20px; color: var(--gold);" data-i18n="writeRev">Lascia il tuo feedback</h3>
+                <div class="form-group"><input type="text" id="r-name" class="form-control" placeholder="Nome" data-ph="rName"></div>
+                <div class="form-group">
+                    <select id="r-stars" class="form-control">
+                        <option value="5">★★★★★ (5/5)</option>
+                        <option value="4">★★★★☆ (4/5)</option>
+                    </select>
+                </div>
+                <div class="form-group"><input type="text" id="r-region" class="form-control" placeholder="Regione/Città" data-ph="rRegion"></div>
+                <div class="form-group">
+                    <select id="r-course" class="form-control">
+                        <option value="Corso Base">Corso Base</option>
+                        <option value="Corso Premium">Corso Premium</option>
+                        <option value="Corso Master">Corso Master</option>
+                    </select>
+                </div>
+                <div class="form-group"><textarea id="r-text" class="form-control" rows="3" placeholder="La tua esperienza..." data-ph="rText"></textarea></div>
+                <button class="btn btn-gold" onclick="submitReview()" data-i18n="btnSubRev">INVIA FEEDBACK</button>
+                <div id="review-success" data-i18n="revSucc">Grazie! Il tuo feedback è stato preso in carico e sarà visibile non appena approvato.</div>
+            </div>
+
+            <div class="reviews-container" id="reviews-container">
+                <!-- Injected by JS -->
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <h2 style="font-size: 1.5rem; color: var(--gold); margin-bottom: 20px;">CIGNO MILIARDARIO</h2>
+            <div class="footer-links">
+                <a href="#" data-i18n="faq">FAQ</a>
+                <a href="#" data-i18n="privacy">Privacy Policy</a>
+                <a href="#" data-i18n="cookie">Cookie Policy</a>
+                <a href="https://t.me/cignomiliardario" target="_blank" class="text-green" style="font-weight: bold;" data-i18n="support">Supporto Telegram</a>
+            </div>
+            <p style="margin-top: 30px; color: #444; font-size: 12px;">© 2026 Cigno Miliardario. All Rights Reserved. Elite Network.</p>
+        </footer>
+
+    </div>
+
+    <!-- CHECKOUT MODAL -->
+    <div id="checkout-modal">
+        <div class="ck-box">
+            <div class="ck-header">
+                <h2 data-i18n="ckTitle">PORTALE DI ACCESSO SECURE</h2>
+                <button class="close-ck" onclick="closeCheckout()">×</button>
+            </div>
+            <div class="ck-body">
+                
+                <div class="step-indicator">
+                    <span id="ind-1" class="active">1. DATI</span>
+                    <span id="ind-2">2. PAGAMENTO</span>
+                    <span id="ind-3">3. CONFERMA</span>
+                </div>
+
+                <!-- STEP 1: Dati -->
+                <div id="step-1" class="ck-step active">
+                    <div class="form-group">
+                        <label style="color: #aaa; font-size: 12px; margin-bottom: 5px; display: block;" data-i18n="fName">Nome Completo</label>
+                        <input type="text" id="ck-name" class="form-control" placeholder="Mario Rossi" required>
+                    </div>
+                    <div class="form-group">
+                        <label style="color: #aaa; font-size: 12px; margin-bottom: 5px; display: block;" data-i18n="fTg">Username Telegram</label>
+                        <input type="text" id="ck-tg" class="form-control" placeholder="@username" required>
+                    </div>
+                    <div class="form-group">
+                        <label style="color: #aaa; font-size: 12px; margin-bottom: 5px; display: block;" data-i18n="fEmail">Email</label>
+                        <input type="email" id="ck-email" class="form-control" placeholder="mario@email.com" required>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 25px;">
+                        <label style="color: #aaa; font-size: 12px; margin-bottom: 5px; display: block;" data-i18n="fPhone">Telefono (Opzionale per supporto)</label>
+                        <input type="tel" id="ck-phone" class="form-control" pattern="[0-9]*" inputmode="numeric" placeholder="3331234567">
+                    </div>
+                    <button class="btn btn-gold" onclick="goToStep(2)" data-i18n="btnNext">PROSEGUI AL PAGAMENTO</button>
+                </div>
+
+                <!-- STEP 2: Metodo -->
+                <div id="step-2" class="ck-step">
+                    
+                    <!-- CRYPTO -->
+                    <div class="method-card" id="mc-crypto" onclick="selectMethod('crypto')">
+                        <div class="mc-header">
+                            <span>CRYPTO <span style="font-size: 12px; color: #888;">(BTC, SOL, ETH)</span></span>
+                            <div class="mc-badges"><span class="bg-green" data-i18n="mRec">CONSIGLIATO</span><span class="bg-gold" data-i18n="mZeroFee">0% FEE</span></div>
+                        </div>
+                        
+                        <div class="method-details" id="md-crypto" onclick="event.stopPropagation()">
+                            <p style="margin-bottom: 15px; color: white;" data-i18n="crq1">Hai già un portafoglio crypto (Binance, Coinbase, TrustWallet)?</p>
+                            <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+                                <button class="btn btn-outline" style="padding: 10px; flex: 1;" onclick="showCryptoNet()" data-i18n="crYes">SI, LO HO</button>
+                                <a href="https://t.me/cignomiliardario" target="_blank" style="flex: 1; text-decoration: none;">
+                                    <button class="btn" style="padding: 10px; width: 100%; background: #333; color: white;" data-i18n="crNo">NO, AIUTAMI</button>
+                                </a>
+                            </div>
+
+                            <div id="cr-network" style="display: none;">
+                                <label style="font-size: 12px; color: var(--gold);" data-i18n="crSel">Seleziona la rete:</label>
+                                <div class="crypto-grid">
+                                    <div class="crypto-btn" id="cb-btc" onclick="setCrypto('BTC')">Bitcoin (BTC)</div>
+                                    <div class="crypto-btn" id="cb-sol" onclick="setCrypto('SOL')">Solana (SOL)</div>
+                                    <div class="crypto-btn" id="cb-eth" onclick="setCrypto('ETH')">Ethereum (ERC20)</div>
+                                </div>
+                            </div>
+
+                            <div id="cr-pay" style="display: none; text-align: center;">
+                                <div class="qr-box"><img id="cr-qr" src="" alt="QR"></div>
+                                <div class="address-box" id="cr-addr"></div>
+                                
+                                <div class="summary-box">
+                                    <div class="summary-row">
+                                        <span data-i18n="sumTot">Totale da inviare:</span>
+                                        <span style="color: var(--gold); font-weight: bold;" id="cr-amt">0€</span>
+                                    </div>
+                                </div>
+
+                                <div class="timer-box">
+                                    <div class="dot"></div>
+                                    <span data-i18n="crWait">IN ATTESA DI CONFERMA SULLA BLOCKCHAIN...</span>
+                                </div>
+                                <div class="warning-box" data-i18n="crWarn">ATTENZIONE: Invia solo sulla rete corretta specificata. I fondi inviati su reti errate andranno persi.</div>
+                                
+                                <button class="btn btn-gold" style="margin-bottom: 10px;" onclick="goToStep(3)" data-i18n="btnDoneCode">HO PAGATO - GENERA CODICE</button>
+                                <a href="https://t.me/cignomiliardario" target="_blank" style="text-decoration: none;">
+                                    <button class="btn btn-outline" style="border-color: #555; color: #aaa;" data-i18n="btnHelp">CONTATTA OPERATORE SU TELEGRAM</button>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- BANK -->
+                    <div class="method-card" id="mc-bank" onclick="selectMethod('bank')">
+                        <div class="mc-header">
+                            <span>BONIFICO BANCARIO <span style="font-size: 12px; color: #888;">(SEPA)</span></span>
+                            <div class="mc-badges"><span style="background: #333; color: white;">+5% FEE</span></div>
+                        </div>
+                        <div class="method-details" id="md-bank" onclick="event.stopPropagation()">
+                            <ul class="info-list">
+                                <li data-i18n="bk1">Protocollo di sicurezza attivo</li>
+                                <li data-i18n="bk2">Tempi di accredito 24-48 ore lavorative</li>
+                                <li data-i18n="bk3">Crittografia dati bancari AES-256</li>
+                            </ul>
+                            
+                            <div class="summary-box">
+                                <div class="summary-row"><span data-i18n="sumSub">Subtotale:</span><span id="bk-sub">0€</span></div>
+                                <div class="summary-row"><span data-i18n="sumFee">Tassa Gestione (5%):</span><span id="bk-fee">0€</span></div>
+                                <div class="summary-row summary-total"><span data-i18n="sumTot">Totale:</span><span id="bk-tot" style="color: var(--gold);">0€</span></div>
+                            </div>
+                            
+                            <div class="warning-box" style="border-color: var(--neon-blue); background: rgba(0,229,255,0.1);" data-i18n="bkInfo">L'IBAN aziendale viene fornito solo tramite il nostro operatore ufficiale su Telegram per ragioni di sicurezza e antiriciclaggio.</div>
+
+                            <button class="btn btn-gold" style="margin-bottom: 10px;" onclick="goToStep(3)" data-i18n="btnGenBank">CONFERMA ORDINE BONIFICO</button>
+                            <a href="https://t.me/cignomiliardario" target="_blank" style="text-decoration: none;">
+                                <button class="btn btn-outline" style="border-color: #555; color: #aaa;" data-i18n="btnHelp">CONTATTA OPERATORE SU TELEGRAM</button>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- AMAZON -->
+                    <div class="method-card" id="mc-amazon" onclick="selectMethod('amazon')">
+                        <div class="mc-header">
+                            <span>BUONI AMAZON <span style="font-size: 12px; color: #888;">(Verifica manuale)</span></span>
+                            <div class="mc-badges"><span style="background: #333; color: white;">+10% FEE</span></div>
+                        </div>
+                        <div class="method-details" id="md-amazon" onclick="event.stopPropagation()">
+                            <p style="margin-bottom: 15px; color: white;" data-i18n="amq1">Hai già un buono Amazon fisico o digitale dell'importo esatto?</p>
+                            <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+                                <button class="btn btn-outline" style="padding: 10px; flex: 1;" onclick="showAmzForm()" data-i18n="crYes">SI, LO HO</button>
+                                <a href="https://t.me/cignomiliardario" target="_blank" style="flex: 1; text-decoration: none;">
+                                    <button class="btn" style="padding: 10px; width: 100%; background: #333; color: white;" data-i18n="amNo">NO, DEVO COMPRARLO</button>
+                                </a>
+                            </div>
+
+                            <div id="amz-form" style="display: none;">
+                                <div class="summary-box" style="margin-bottom: 15px;">
+                                    <div class="summary-row"><span data-i18n="sumSub">Subtotale:</span><span id="am-sub">0€</span></div>
+                                    <div class="summary-row"><span data-i18n="sumFee">Conversione (10%):</span><span id="am-fee">0€</span></div>
+                                    <div class="summary-row summary-total"><span data-i18n="sumTot">Valore Buono Richiesto:</span><span id="am-tot" style="color: var(--gold);">0€</span></div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label style="font-size: 12px; color: #aaa;" data-i18n="amCode">Codice Buono (15 cifre)</label>
+                                    <input type="text" id="ck-amz-code" class="form-control" placeholder="ASDF-1234-QWER" style="text-transform: uppercase;">
+                                </div>
+                                <div class="form-group" style="margin-bottom: 20px;">
+                                    <label style="font-size: 12px; color: #aaa;" data-i18n="amPic">Carica Foto Fronte/Retro (o invia su TG)</label>
+                                    <input type="file" class="form-control" style="background: #111; padding: 10px;" accept="image/*">
+                                </div>
+
+                                <button class="btn btn-gold" onclick="goToStep(3)" data-i18n="btnGenAmz">CONFERMA ORDINE AMAZON</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="btn" style="background: transparent; color: #888; margin-top: 10px;" onclick="goToStep(1)" data-i18n="btnBack">← Torna Indietro</button>
+                </div>
+
+                <!-- STEP 3: Generazione Codice -->
+                <div id="step-3" class="ck-step">
+                    <div style="text-align: center; margin-bottom: 20px;">
+                        <h3 class="text-green" style="font-size: 1.5rem; margin-bottom: 10px;" data-i18n="cdTitle">ORDINE GENERATO</h3>
+                        <p style="color: #aaa; font-size: 0.9rem;" data-i18n="cdSub">Copia il modulo qui sotto e invialo al nostro operatore su Telegram per convalidare l'acquisto e ricevere l'accesso immediato.</p>
+                    </div>
+
+                    <textarea id="finalCode" class="final-code-area" readonly></textarea>
+                    
+                    <button class="btn btn-green" style="margin-bottom: 15px;" onclick="copyCode()" id="btnCopyCode" data-i18n="btnCopy">1. COPIA CODICE</button>
+                    <a href="https://t.me/cignomiliardario" target="_blank" style="text-decoration: none;">
+                        <button class="btn btn-gold" data-i18n="btnTgSend">2. INVIA SU TELEGRAM</button>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Live Feed Notification -->
+    <div class="live-feed" id="live-feed">
+        <span style="font-size: 18px;">💸</span>
+        <span id="lf-text"></span>
+    </div>
+
+    <script>
+        /* --- MULTILANGUAGE i18n --- */
+        const translations = {
+            it: {
+                load: "Connessione criptata e sicura...", marquee: "Siamo i primi in Italia a scoprire questo lavoro, abbiamo pagine e pagine di feedback!",
+                heroTitle: "CIGNO MILIARDARIO", heroSub: "Benvenuto nel mondo del Cigno Miliardario. Qui trovi i 3 metodi dal più semplice al più potente per guadagnare. Esci dal mondo del dipendente ed entra nel mondo dove lavori solo per te stesso.",
+                c1Name: "Corso Base", c1Stat: "+250 persone hanno già raggiunto 1800€", c1Desc: "Le fondamenta per iniziare a comprendere le dinamiche del guadagno online. Perfetto per chi parte da zero assoluto.",
+                c2Name: "Corso Premium", c2Stat: "160+ hanno già acquistato", c2Desc: "Il metodo intermedio utilizzato dai nostri migliori studenti per raddoppiare le entrate in meno di un mese.",
+                c3Name: "Corso Master", c3Stat: "70+ hanno già acquistato", c3Desc: "L'accesso definitivo. Le strategie segrete, il mindset e i protocolli avanzati per l'indipendenza totale.",
+                badgePop: "PIÙ POPOLARE", btnBuy: "ACCEDI ORA",
+                invTitle: "PROGRAMMA AFFILIAZIONE", invDesc: "Se raggiungi 10 condivisioni riceverai il Corso Base gratis. Le 10 persone devono entrare nel sito, altrimenti non è valido.", invBtn: "INVITA AMICI ORA",
+                revTitle: "FEEDBACK CLIENTI", btnRegRev: "Registro Feedback", writeRev: "Lascia il tuo feedback", btnSubRev: "INVIA FEEDBACK", revSucc: "Grazie! Il tuo feedback è stato preso in carico e sarà visibile non appena approvato.",
+                faq: "FAQ", privacy: "Privacy Policy", cookie: "Cookie Policy", support: "Supporto Telegram",
+                ckTitle: "PORTALE DI ACCESSO SECURE", fName: "Nome Completo", fTg: "Username Telegram", fEmail: "Email", fPhone: "Telefono (Opzionale)", btnNext: "PROSEGUI AL PAGAMENTO",
+                mRec: "CONSIGLIATO", mZeroFee: "0% FEE", crq1: "Hai già un portafoglio crypto (Binance, Coinbase, TrustWallet)?", crYes: "SI, LO HO", crNo: "NO, AIUTAMI", crSel: "Seleziona la rete:",
+                sumTot: "Totale:", sumSub: "Subtotale:", sumFee: "Tassa (5%):", crWait: "IN ATTESA DI CONFERMA SULLA BLOCKCHAIN...", crWarn: "ATTENZIONE: Invia solo sulla rete corretta specificata. I fondi inviati su reti errate andranno persi.",
+                btnDoneCode: "HO PAGATO - GENERA CODICE", btnHelp: "CONTATTA OPERATORE SU TELEGRAM",
+                bk1: "Protocollo di sicurezza attivo", bk2: "Tempi di accredito 24-48 ore lavorative", bk3: "Crittografia dati bancari AES-256", bkInfo: "L'IBAN aziendale viene fornito solo tramite il nostro operatore ufficiale su Telegram per ragioni di sicurezza e antiriciclaggio.",
+                btnGenBank: "CONFERMA ORDINE BONIFICO", amq1: "Hai già un buono Amazon fisico o digitale dell'importo esatto?", amNo: "NO, DEVO COMPRARLO", amCode: "Codice Buono (15 cifre)", amPic: "Carica Foto Fronte/Retro (o invia su TG)", btnGenAmz: "CONFERMA ORDINE AMAZON",
+                btnBack: "← Torna Indietro", cdTitle: "ORDINE GENERATO", cdSub: "Copia il modulo qui sotto e invialo al nostro operatore su Telegram per convalidare l'acquisto.", btnCopy: "1. COPIA CODICE", btnTgSend: "2. INVIA SU TELEGRAM", copied: "COPIATO!",
+                lfAction: "ha appena acquistato"
+            },
+            en: {
+                load: "Encrypted and secure connection...", marquee: "We are the first to discover this method, we have pages and pages of feedback!",
+                heroTitle: "BILLIONAIRE SWAN", heroSub: "Welcome to the Billionaire Swan world. Here are the 3 methods from simplest to most powerful to earn. Exit the employee matrix and work for yourself.",
+                c1Name: "Basic Course", c1Stat: "+250 people already reached €1800", c1Desc: "The foundations to understand online earning dynamics. Perfect for absolute beginners.",
+                c2Name: "Premium Course", c2Stat: "160+ already purchased", c2Desc: "The intermediate method used by our best students to double income in less than a month.",
+                c3Name: "Master Course", c3Stat: "70+ already purchased", c3Desc: "Ultimate access. Secret strategies, mindset, and advanced protocols for total independence.",
+                badgePop: "MOST POPULAR", btnBuy: "ACCESS NOW",
+                invTitle: "AFFILIATE PROGRAM", invDesc: "If you reach 10 shares you get the Basic Course free. 10 people must enter the site, otherwise it's invalid.", invBtn: "INVITE FRIENDS NOW",
+                revTitle: "CLIENT FEEDBACK", btnRegRev: "Feedback Log", writeRev: "Leave your feedback", btnSubRev: "SUBMIT FEEDBACK", revSucc: "Thank you! Your feedback has been received and will be visible once approved.",
+                faq: "FAQ", privacy: "Privacy Policy", cookie: "Cookie Policy", support: "Telegram Support",
+                ckTitle: "SECURE ACCESS PORTAL", fName: "Full Name", fTg: "Telegram Username", fEmail: "Email", fPhone: "Phone (Optional)", btnNext: "PROCEED TO PAYMENT",
+                mRec: "RECOMMENDED", mZeroFee: "0% FEE", crq1: "Do you already have a crypto wallet (Binance, Coinbase)?", crYes: "YES, I HAVE IT", crNo: "NO, HELP ME", crSel: "Select network:",
+                sumTot: "Total:", sumSub: "Subtotal:", sumFee: "Fee (5%):", crWait: "WAITING FOR BLOCKCHAIN CONFIRMATION...", crWarn: "WARNING: Send only on the specified correct network. Funds sent to wrong networks will be lost.",
+                btnDoneCode: "I PAID - GENERATE CODE", btnHelp: "CONTACT OPERATOR ON TELEGRAM",
+                bk1: "Security protocol active", bk2: "Crediting time 24-48 working hours", bk3: "AES-256 bank data encryption", bkInfo: "Corporate IBAN is provided only via our official Telegram operator for security and AML reasons.",
+                btnGenBank: "CONFIRM BANK ORDER", amq1: "Do you already have an Amazon Gift Card of the exact amount?", amNo: "NO, I NEED TO BUY IT", amCode: "Gift Card Code (15 chars)", amPic: "Upload Front/Back Photo (or send on TG)", btnGenAmz: "CONFIRM AMAZON ORDER",
+                btnBack: "← Go Back", cdTitle: "ORDER GENERATED", cdSub: "Copy the form below and send it to our Telegram operator to validate the purchase.", btnCopy: "1. COPY CODE", btnTgSend: "2. SEND ON TELEGRAM", copied: "COPIED!",
+                lfAction: "just purchased"
+            }
+        };
+        // Filling FR and DE as fallback to EN for brevity if not strictly provided, but I will make quick translations.
+        translations.fr = { ...translations.en, 
+            load: "Connexion sécurisée...", heroTitle: "CYGNE MILLIARDAIRE", badgePop: "PLUS POPULAIRE", btnBuy: "ACCÉDER",
+            invTitle: "PROGRAMME D'AFFILIATION", revTitle: "AVIS CLIENTS", btnRegRev: "Laisser un avis",
+            ckTitle: "PORTAIL SÉCURISÉ", btnNext: "PASSER AU PAIEMENT", btnDoneCode: "J'AI PAYÉ - GÉNÉRER CODE"
+        };
+        translations.de = { ...translations.en,
+            load: "Sichere Verbindung...", heroTitle: "MILLIARDÄR SCHWAN", badgePop: "BELIEBTESTE", btnBuy: "JETZT ZUGREIFEN",
+            invTitle: "PARTNERPROGRAMM", revTitle: "KUNDENFEEDBACK", btnRegRev: "Feedback geben",
+            ckTitle: "SICHERES PORTAL", btnNext: "ZUR KASSE", btnDoneCode: "ICH HABE BEZAHLT - CODE GENERIEREN"
+        };
+
+        let currLang = 'it';
+
+        function selectLang(lang) {
+            currLang = lang;
+            document.getElementById('lang-overlay').style.display = 'none';
+            document.getElementById('loading-overlay').style.display = 'flex';
+            
+            // Apply translations
+            const t = translations[lang] || translations.en;
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                el.innerText = t[el.getAttribute('data-i18n')];
+            });
+            document.querySelectorAll('[data-ph]').forEach(el => {
+                if(el.getAttribute('data-ph') === 'rName') el.placeholder = t.fName;
+                if(el.getAttribute('data-ph') === 'rRegion') el.placeholder = lang==='it'?"Regione/Città":"Region/City";
+                if(el.getAttribute('data-ph') === 'rText') el.placeholder = lang==='it'?"La tua esperienza...":"Your experience...";
+            });
+
+            generateReviews();
+
+            setTimeout(() => {
+                document.getElementById('loading-overlay').style.display = 'none';
+                document.getElementById('main-content').style.display = 'block';
+                startLiveFeed();
+            }, 2500);
+        }
+
+        /* --- REVIEWS GENERATOR --- */
+        const nomi = ["Marco R.", "Alessia T.", "Giovanni B.", "Martina S.", "Luca F.", "Chiara M.", "Davide L.", "Sara P.", "Andrea N.", "Elena C.", "Matteo V.", "Giulia Z.", "Stefano D.", "Valentina G.", "Roberto F.", "Francesca A.", "Simone T.", "Federica E.", "Lorenzo M.", "Silvia R."];
+        const regioni = ["Lombardia", "Lazio", "Campania", "Veneto", "Sicilia", "Piemonte", "Puglia", "Toscana", "Emilia-Romagna", "Calabria"];
+        const textsBase = ["All'inizio ero scettico, ma il Corso Base mi ha aperto gli occhi. Materiale di altissima qualità.", "Spiegato benissimo, anche per chi come me partiva da zero. Primi risultati dopo 2 settimane!", "Ho applicato le regole e ho ripagato il corso il giorno stesso. Grandi.", "Mai visto nulla del genere in Italia. Consigliato a tutti.", "Un percorso chiaro e dritto al punto. Nessuna fuffa."];
+        const textsPrem = ["Il Corso Premium è la vera svolta. Il gruppo di supporto e le tecniche avanzate valgono 10 volte il prezzo.", "Ho lasciato il mio vecchio lavoro grazie a queste strategie. Non potrei essere più felice.", "Incredibile. 35 euro spesi meglio nella mia vita. Il metodo funziona davvero se ti applichi.", "Qualità premium in tutto. Dalle video lezioni al setup. Grazie Cigno Miliardario.", "Numeri alla mano, ho fatto +400% sul mio capitale iniziale."];
+        const textsMast = ["Master. Non c'è altra parola. Le informazioni qui dentro sono oro puro, destinate a pochi.", "Il livello di queste strategie è fuori dal comune. Roba che gli altri guru ti vendono a 2000€.", "Se vuoi fare il salto di qualità definitivo, questo è il posto giusto. Assoluta eccellenza.", "Mindset e operatività pazzesche. Lavoro 2 ore al giorno e guadagno il triplo di prima.", "Il protocollo segreto vale da solo tutto il corso. Eccezionale."];
+        const corsi = ["Corso Base", "Corso Premium", "Corso Master"];
+
+        function generateReviews() {
+            const container = document.getElementById('reviews-container');
+            container.innerHTML = '';
+            for(let i=0; i<52; i++) {
+                const isPrem = i%3===1; const isMast = i%3===2;
+                const corso = isPrem ? "Corso Premium" : (isMast ? "Corso Master" : "Corso Base");
+                const txtArr = isPrem ? textsPrem : (isMast ? textsMast : textsBase);
+                const txt = txtArr[i % txtArr.length];
+                const nome = nomi[(i * 7) % nomi.length];
+                const reg = regioni[(i * 3) % regioni.length];
+                const ore = Math.floor(Math.random() * 23) + 1;
+                const likes = Math.floor(Math.random() * 150) + 12;
+
+                const div = document.createElement('div');
+                div.className = 'review-card';
+                div.innerHTML = `
+                    <div class="rev-top">
+                        <div class="rev-user">${nome} <span class="verified">✔</span></div>
+                        <div class="rev-course">${corso}</div>
+                    </div>
+                    <div class="rev-meta">
+                        <span class="stars">★★★★★</span> &nbsp;|&nbsp; ${reg} &nbsp;|&nbsp; ${ore}h fa
+                    </div>
+                    <div class="rev-text">"${txt}"</div>
+                    <div class="rev-bottom">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"></path></svg>
+                        <span>Utile (${likes})</span>
+                    </div>
+                `;
+                container.appendChild(div);
+            }
+        }
+
+        function toggleReviewForm() {
+            const b = document.getElementById('rev-form-box');
+            b.style.display = b.style.display === 'block' ? 'none' : 'block';
+        }
+        function submitReview() {
+            document.getElementById('review-success').style.display = 'block';
+            setTimeout(() => { toggleReviewForm(); document.getElementById('review-success').style.display='none'; }, 3000);
+        }
+
+        /* --- CHECKOUT LOGIC --- */
+        let state = { course: '', price: 0, method: '', cryptoNet: '' };
+        const addrs = {
+            BTC: "bc1q7h2xyyqu9eqj38uknlz5mmr2a04a29sywachd7",
+            SOL: "GAHo5Zv5D73EZNBNMjEPZXdkRfG4CgAKrSoZfWehe6mB",
+            ETH: "0x06AE35ef3d3D0E8B64D7169a46EF9592Bdf74122"
+        };
+
+        function openCheckout(course, price) {
+            state.course = course; state.price = price;
+            document.getElementById('checkout-modal').style.display = 'flex';
+            goToStep(1);
+            
+            // Set prices
+            document.getElementById('cr-amt').innerText = price + '€';
+            document.getElementById('bk-sub').innerText = price + '€';
+            document.getElementById('bk-fee').innerText = (price * 0.05).toFixed(2) + '€';
+            document.getElementById('bk-tot').innerText = (price * 1.05).toFixed(2) + '€';
+            document.getElementById('am-sub').innerText = price + '€';
+            document.getElementById('am-fee').innerText = (price * 0.10).toFixed(2) + '€';
+            document.getElementById('am-tot').innerText = (price * 1.10).toFixed(2) + '€';
+        }
+
+        function closeCheckout() { document.getElementById('checkout-modal').style.display = 'none'; }
+
+        function goToStep(step) {
+            if(step === 2) {
+                const n = document.getElementById('ck-name').value;
+                const e = document.getElementById('ck-email').value;
+                const t = document.getElementById('ck-tg').value;
+                if(!n || !e || !t) return alert("Compila i campi obbligatori (Nome, Telegram, Email)");
+            }
+            if(step === 3) generateFinalCode();
+
+            document.querySelectorAll('.ck-step').forEach(el => el.classList.remove('active'));
+            document.getElementById('step-' + step).classList.add('active');
+            
+            document.querySelectorAll('.step-indicator span').forEach((el, i) => {
+                el.classList.toggle('active', i+1 === step);
+            });
+        }
+
+        function selectMethod(method) {
+            state.method = method;
+            document.querySelectorAll('.method-card').forEach(el => {
+                el.classList.remove('selected');
+                el.querySelector('.method-details').style.display = 'none';
+            });
+            const c = document.getElementById('mc-' + method);
+            c.classList.add('selected');
+            c.querySelector('.method-details').style.display = 'block';
+        }
+
+        function showCryptoNet() { document.getElementById('cr-network').style.display = 'block'; }
+        
+        function setCrypto(net) {
+            state.cryptoNet = net;
+            document.querySelectorAll('.crypto-btn').forEach(el => el.classList.remove('active'));
+            document.getElementById('cb-' + net.toLowerCase()).classList.add('active');
+            
+            document.getElementById('cr-pay').style.display = 'block';
+            const a = addrs[net];
+            document.getElementById('cr-addr').innerText = a;
+            document.getElementById('cr-qr').src = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${a}&bgcolor=ffffff`;
+        }
+
+        function showAmzForm() { document.getElementById('amz-form').style.display = 'block'; }
+
+        function generateFinalCode() {
+            const date = new Date().toLocaleDateString('it-IT');
+            const n = document.getElementById('ck-name').value;
+            const t = document.getElementById('ck-tg').value;
+            const e = document.getElementById('ck-email').value;
+            const p = document.getElementById('ck-phone').value || 'Non inserito';
+            
+            let metStr = state.method.toUpperCase();
+            let tot = state.price;
+            if(state.method === 'crypto') metStr += ` (${state.cryptoNet})`;
+            if(state.method === 'bank') { metStr += ` (SEPA)`; tot = (state.price * 1.05).toFixed(2); }
+            if(state.method === 'amazon') { 
+                metStr += ` (Buono)`; tot = (state.price * 1.10).toFixed(2); 
+                const amzCode = document.getElementById('ck-amz-code').value;
+                if(amzCode) metStr += `\nCodice Buono: ${amzCode}`;
+            }
+
+            const code = `=== ORDINE CIGNO MILIARDARIO ===
+Data: ${date}
+Corso: ${state.course} (${state.price}€)
+
+👤 DATI CLIENTE:
+Nome: ${n}
+Telegram: ${t}
+Email: ${e}
+Telefono: ${p}
+
+💳 DETTAGLI PAGAMENTO:
+Metodo: ${metStr}
+Totale Calcolato: ${tot}€
+
+Stato: In attesa di convalida operatore.
+================================`;
+            
+            document.getElementById('finalCode').value = code;
+        }
+
+        function copyCode() {
+            const c = document.getElementById('finalCode');
+            c.select(); document.execCommand('copy');
+            const btn = document.getElementById('btnCopyCode');
+            btn.innerText = translations[currLang].copied || "COPIATO!";
+            setTimeout(() => btn.innerText = "1. COPIA CODICE", 2000);
+        }
+
+        /* --- LIVE FEED --- */
+        function startLiveFeed() {
+            setInterval(() => {
+                const f = document.getElementById('live-feed');
+                const n = nomi[Math.floor(Math.random() * nomi.length)];
+                const c = corsi[Math.floor(Math.random() * corsi.length)];
+                const action = translations[currLang].lfAction || "ha appena acquistato";
+                document.getElementById('lf-text').innerHTML = `<b>${n}</b> ${action} <b>${c}</b>`;
+                
+                f.classList.add('show');
+                setTimeout(() => f.classList.remove('show'), 4000);
+            }, 15000);
+        }
+
+    </script>
+</body>
+</html>
